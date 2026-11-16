@@ -13,34 +13,34 @@ name = "sea_ingest"
 dynamic = ["version"]
 description = "quick load and aggregate for low-level 'seamf' SEA sensor output data files"
 readme = "README.md"
-requires-python = ">=3.9,<3.10"
+requires-python = ">=3.9"
 license = {file = "LICENSE.md"}
 authors = [
     {name = "Dan Kuester", email = "daniel.kuester@nist.gov"},
 ]
 dependencies = [
     "pyarrow",
-    "pandas>=1.4,<2",
-    "methodtools>=0.4",
-    "frozendict>=2.3",
-    "natsort>=8.0",
-    "msgpack>=1.0",
-    "eliot>=1.14.0",
-    "distributed>=2023.2.1",
-    "dask[complete]>=2023.3.0",
-    "lz4>=4.3.2",
-    "matplotlib>=3.6",
-    "numpy>=1.19,<2",
-    "msgspec>=0.15",
-    "line-profiler>=4.0.3",
+    "pandas",
+    "methodtools",
+    "frozendict",
+    "natsort",
+    "msgpack",
+    "eliot",
+    "distributed",
+    "dask[complete]",
+    "lz4",
+    "matplotlib",
+    "numpy",
+    "msgspec",
+    "line-profiler",
 ]
 [project.optional-dependencies]
 dev = [
-    "jupyter>=1.0",
-    "black>=23.0",
-    "labbench>=0.23.4",
+    "jupyter",
+    "black",
+    "labbench",
     "bokeh",
-    "line-profiler>=4.0.3",
+    "line-profiler",
     "hatchling",
     "tox",
     "pytest",
@@ -48,7 +48,7 @@ dev = [
 
 [tool.tox]
 min_version = "4.21.1"
-env_list = ["3.9", "3.10", "3.11"]
+env_list = ["3.14", "3.13", "3.12"]
 skip_missing_interpreters = true
 
 [tool.tox.env.testenv]

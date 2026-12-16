@@ -51,7 +51,10 @@ class QuackZipInfo(msgspec.Struct):
     filename: str
     date_time: tuple
     compress_type: int
-    compress_level: typing.Optional[int]
+    if sys.version_info < (3, 12):
+        _compresslevel: typing.Optional[int]
+    else:
+        compress_level: typing.Optional[int]
     comment: bytes
     extra: bytes
     create_system: int

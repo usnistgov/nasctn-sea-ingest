@@ -51,7 +51,7 @@ class QuackZipInfo(msgspec.Struct):
     filename: str
     date_time: tuple
     compress_type: int
-    _compresslevel: typing.Optional[int]
+    compress_level: typing.Optional[int]
     comment: bytes
     extra: bytes
     create_system: int
@@ -104,7 +104,7 @@ class CachedZipFile(zipfile.ZipFile):
     def _RealGetContents(self):
         """monkeypatched: not so 'real' any more :)"""
         cache = self._decoder.decode(self.cache)
-        for k in cache.__annotations__.keys():
+        for k in cache.__struct_fields__:
             v = getattr(cache, k)
             setattr(self, k, v)
 

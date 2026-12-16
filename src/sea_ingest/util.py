@@ -60,28 +60,40 @@ class _CachedDataFrameInitializer:
 cpd = _CachedDataFrameInitializer()
 
 
-def localize_timestamps(dfs, tz=None):
+def localize_timestamps(dfs: dict, tz: str = None) -> dict:
     """
-    Localizes the timestamps in the DataFrames to the specified timezone.
+    Convert the 'datetime' index level of all DataFrames in `dfs` to timezone `tz`.
 
     Args:
-        dfs (dict): A dictionary of DataFrames.
-        tz (str, optional): The timezone to convert to. Defaults to None.
+        dfs (dict): Dictionary of DataFrames returned by `read_seamf` or `read_seamf_zipfile`.
+        tz (str, optional): Target timezone. Defaults to `dfs['sensor_metadata']['timezone']`.
 
     Returns:
-        dict: The dictionary of DataFrames with localized timestamps.
+        dict: The updated dictionary of DataFrames.
     """
+    if dfs is None:
+        return None
     if tz is None:
         tz = dfs["sensor_metadata"]["timezone"]
 
-    for key, df in dict(dfs).items():
+    for key, df in list(dfs.items()):
         if isinstance(df, pd.DataFrame) and "datetime" in df.index.names:
-            df.index = df.index.set_levels(
-                df.index.get_level_values("datetime").tz_convert(tz),
-                level="datetime"
-            )
+            if isinstance(df.index, pd.MultiIndex):
+                level_pos = df.index.names.index("datetime")
+                dt_level = df.index.levels[level_pos]
+                converted = (
+                    dt_level.tz_localize("UTC").tz_convert(tz)
+                    if dt_level.tz is None
+                    else dt_level.tz_convert(tz)
+                )
+                df.index = df.index.set_levels(converted, level="datetime")
+            else:
+                df.index = (
+                    df.index.tz_localize("UTC").tz_convert(tz)
+                    if df.index.tz is None
+                    else df.index.tz_convert(tz)
+                )
     return dfs
-
 
 def _flatten_dict(d) -> frozendict:
     ret = {}

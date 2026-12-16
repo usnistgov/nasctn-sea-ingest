@@ -5,6 +5,7 @@ import typing
 from collections import defaultdict, namedtuple
 from pathlib import Path
 from tarfile import TarFile
+from packaging.version import Version
 
 import methodtools
 import numpy as np
@@ -118,12 +119,22 @@ def _psd_index(psd_sample_count, analysis_bandwidth_Hz) -> pd.MultiIndex:
 @functools.lru_cache()
 def _trace_index(trace_dicts: typing.Tuple[frozendict]) -> pd.MultiIndex:
     df = pd.DataFrame(trace_dicts).sort_index(axis=1)
-    if "detector" in df.columns:
-        df.loc[:, "detector"].replace({"max": "peak", "mean": "rms"}, inplace=True)
-    if "capture_statistic" in df.columns:
-        df.loc[:, "capture_statistic"].replace(
-            {"maximum": "max", "minimum": "min"}, inplace=True
-        )
+    if Version(pd.__version__) < Version("3.0.0"):
+        if "detector" in df.columns:
+            df.loc[:, "detector"].replace({"max": "peak", "mean": "rms"}, inplace=True)
+        if "capture_statistic" in df.columns:
+            df.loc[:, "capture_statistic"].replace(
+                {"maximum": "max", "minimum": "min"}, inplace=True
+            )
+    else:
+        if "detector" in df.columns:
+            df.loc[:, "detector"] = df.loc[:, "detector"].replace(
+                {"max": "peak", "mean": "rms"}
+            )
+        if "capture_statistic" in df.columns:
+            df.loc[:, "capture_statistic"] = df.loc[:, "capture_statistic"].replace(
+                {"maximum": "max", "minimum": "min"}
+            )
     return pd.MultiIndex.from_frame(df)
 
 

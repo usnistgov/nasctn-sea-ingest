@@ -498,8 +498,8 @@ class _Loader_v3(_LoaderBase):
         else:
             raise ValueError(f"unknown data product type '{dp_type}'")
 
-    @classmethod
     @methodtools.lru_cache()
+    @classmethod
     def _get_trace_metadata(cls, trace_info: MetadataPre0_4.Global.DataProducts):
         # this is cached since we expect data_products not to change very often
         offset_total = 0
@@ -640,9 +640,8 @@ class _Loader_v4(_LoaderBase):
         "detector": "detector",
         None: None,
     }
-
-    @classmethod
     @methodtools.lru_cache()
+    @classmethod
     def _get_trace_metadata(cls, data_products: Metadata0_4.Global.DataProducts):
         # this is cached since we expect data_products not to change very often
         offset_total = 0
@@ -801,9 +800,8 @@ class _Loader_v5(_LoaderBase):
         pfp="Frame time elapsed ({})",
         apd="Channel Power ({}/10MHz)",
     )
-
-    @classmethod
     @methodtools.lru_cache()
+    @classmethod
     def _get_trace_metadata(cls, data_products: typing.Tuple[Metadata0_5.Global.Graph]):
         # Cached since data_products should not change often
         offset_total = 0
